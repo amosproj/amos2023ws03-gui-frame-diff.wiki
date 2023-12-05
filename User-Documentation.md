@@ -32,6 +32,10 @@ The workflow of this class is the following:
 - Only green pixels: a frame was inserted (only in second video)
 - Red and black pixels: a frame was modified (both videos contain the frame
 
+The algorithm which is used for the computation can be configured via the AlignmentAlgorithm interface. Usable algorithms are located inside the algorithms directory.
+
+Acceptable codecs for the input videos can also be configured inside the corresponding file.
+
 
 # Using the Graphical User Interface (GUI)
 The Graphical User Interface which is part of this project is written in compose multiplatform.
