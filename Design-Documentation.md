@@ -13,7 +13,7 @@ The **DifferenceGenerator** library exposes the `DifferenceGenerator` class, whi
 
 #### Masking
 
-A mask is an image that is applied to a frame to mask out parts of it that are deemed irrelevant for generating the differences between two images. Currently, the only way of applying a mask is by supplying the `DifferenceGenerator` a file path to a mask image file, which contains opaque pixels where content should be masked, while transparent pixels depict areas that are intended to be checked for differences.
+A mask is an image that is applied to a frame to mask out parts of it that are deemed irrelevant for generating differences between two images. Currently, the only way of applying a mask is by supplying the `DifferenceGenerator` a file path to a mask image file. This file contains solid pixels where content should be masked and transparent pixels where content should be differentiated.
 
 #### Alignment
 
