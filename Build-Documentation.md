@@ -1,7 +1,4 @@
 # Introduction
-
-# Introduction
-
 Welcome to the build documentation for the _amos2023ws03-gui-frame-diff_ project — a tool designed for analyzing and presenting differences in various video files. This documentation outlines the process of building the different modules that form part of the project.
 
 # Prerequisites
