@@ -1,11 +1,15 @@
-This software project consists of **three different parts**, which are explained further in their corresponding sites.
+Welcome to our software project, consisting of three distinct modules, each detailed in its corresponding documentation:
 
-For getting an overview on how to use the modules please refer to the [user documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/User-Documentation).
-For learning more about the build process and how to run the modules please refer to the [build documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Build-Documentation).
-For getting more information about the software architecture and it's design please refer to the [design documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Design-Documentation).
+- **[User Documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/User-Documentation)**: Explore how to use the modules effectively.
+- **[Build Documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Build-Documentation)**: Learn about the build process and running the modules.
+- **[Design Documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Design-Documentation)**: Understand the software architecture and design principles.
+## Library 1: Video Generator
 
-The first part (**[Library 1](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Graphical-User-Interface)**) is a video generator. The tool takes several images and bundles them into a single video file.
+This tool transforms a series of images into a single video file.
+## Library 2: Difference Generator
 
-The second part (**[Library 2](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Library-2-%E2%80%90-Difference-Generator)**) is a difference generator. It takes two videos as a input and compares them frame by frame. Then the differences between each two frames are computed and the new frame with the highlighted differences is put into a difference video.
+Analyze two videos frame by frame, computing differences and creating a new video highlighting these distinctions.
+## Graphical User Interface (GUI)
 
-The third and final part is a graphical user interface (**[GUI](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Graphical-User-Interface)**), which is meant to provide a simple method of using Library 2. Therefore it provides the possibility to select two videos, compute their differences and let the users evaluate these differences and the original videos side-by-side.
+A user-friendly interface for Library 2, allowing users to select videos, compute differences, and evaluate them side-by-side.
+For detailed instructions, please refer to the corresponding documentation. Get started with our user documentation for an overview of how to use the modules, delve into the build documentation to understand the build process, or explore the design documentation for insights into software architecture and design.
