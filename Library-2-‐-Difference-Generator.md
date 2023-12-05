@@ -1,1 +1,0 @@
-This is the site for the Difference Generator.
