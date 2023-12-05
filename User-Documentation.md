@@ -44,8 +44,6 @@ The GUI, built with Compose multiplatform, utilizes Library 2 for interactive vi
 2. **Interactive Evaluation:**
    - Users can step through videos frame by frame, play videos side-by-side, and pause them for evaluation.
 
-## Legal Information
-
-The entire project operates under the MIT license, making it open and free for use.
+***
 
 For detailed instructions and additional information, refer to the respective sections in this documentation.
