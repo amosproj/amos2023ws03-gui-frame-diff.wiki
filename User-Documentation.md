@@ -1,53 +1,51 @@
-# Introduction
-This is the user documentation for the _amos2023ws03-gui-frame-diff_ project, which is a tool meant for analyzing and presenting differences of various video files.
-The aim of this user documentation is to allow users to properly set up and utilize the software.
+# User Documentation for _amos2023ws03-gui-frame-diff_
 
-# Getting Started
-The whole project can be obtained by downloading the latest stable [release](https://github.com/amosproj/amos2023ws03-gui-frame-diff/releases).
-The zipped file contains the source code.
-Building and running the different modules on their own is dependent on a `gradle` installation.
-Please refer to the [build/deploy documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Build-Documentation) for a step-by-step guide on building the individual modules.
+## Introduction
 
-# Overview
-As stated on the home page, the software consists of three modules, which are used in their own way.
+Welcome to the user documentation for the _amos2023ws03-gui-frame-diff_ project. This tool is designed for analyzing and presenting differences in various video files. The purpose of this documentation is to guide users through the setup and utilization of the software.
 
-# Using Library 1 (Video Generator)
-Library 1 is a standalone `kotlin` library which can be imported and used in other projects. It is implemented to be compatible with an android application, and it can be optimized for availability on different operating systems as well.
+## Getting Started
 
-The main functionality of the library is to bundle various images into a single video file. Therefore, the `VideoGenerator` class has to be invoked with a user-specified output path.
-Afterward, the user can invoke the generator's function `loadFrame` with the image as a `ByteArray` and the dimension of the image as `width` and `height`. This way any number of images can be added to the video.
-After completing the generation the file has to be saved, this is accomplished by calling the function `save` which stops the generator.
+To get started, download the latest stable [release](https://github.com/amosproj/amos2023ws03-gui-frame-diff/releases). The zipped file contains the source code. Building and running the modules individually depends on having a `gradle` installation. Refer to the [build/deploy documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Build-Documentation) for a step-by-step guide on building the individual modules.
 
-# Using Library 2 (Difference Generator)
-Library 2 is also a standalone `kotlin` library which can be imported and then used in other projects.
+## Overview
 
-The most prominent class is the `DifferenceGenerator`. On creation, the paths for the two to be compared videos have to be provided, as well as a path to the (not yet existing) output file and an optional path to a mask.
-The mask is a transparent optional image which can be partially colored to exclude areas from the difference computation.
-The workflow of this class is as follows:
+The software comprises three modules, each serving a specific purpose.
 
-1. Initialization: Create an instance of the `DifferenceGenerator` class, passing the paths to the two videos you want to compare, as well as the path where the output video should be saved. You also need to provide an alignment algorithm which is used in comparing the video frames. Optionally, you can also specify a path to a mask file.
-2. Validation: Upon initialization, the `DifferenceGenerator` will automatically validate the codec of your video files. If either video does not use a lossless codec, an exception will be thrown. It also ensures that both videos have the same dimensions.
-3. Generating the Difference Video: Once the `DifferenceGenerator` instance has been created, it will automatically generate the difference video. If you have initialized the class with a mask, it will be applied to all frames. The output, a video highlighting the differences between the two input videos, is saved to the outputPath. The frames in the difference video will reflect one of these types:
-- Only blue pixels: a frame was deleted (only in first video)
-- Only green pixels: a frame was inserted (only in second video)
-- Red and black pixels: a frame was modified (both videos contain the frame), red pixels symbolized differences
+## Using Library 1 (Video Generator)
 
-The algorithm which is used for the computation can be configured via the `AlignmentAlgorithm` interface. Usable algorithms are located inside the `algorithms` directory.
+Library 1 is a standalone `kotlin` library designed for compatibility with Android applications and various operating systems.
 
-Acceptable codecs for the input videos can also be configured inside the corresponding file.
+1. **Video Generation:**
+   - Invoke the `VideoGenerator` class with a user-specified output path.
+   - Use the `loadFrame` function to add images to the video.
+   - Save the generated video using the `save` function.
 
+## Using Library 2 (Difference Generator)
 
-# Using the Graphical User Interface (GUI)
-The Graphical User Interface which is part of this project is written in compose multiplatform.
-It is meant to utilize Library 2 and therefore compute the differences between two videos and display them for interactive evaluation.
+Library 2 is another standalone `kotlin` library for video difference analysis.
 
-The application consists out of several screens:
-The first screen provides two steps. First, selecting and loading of two videos and second, triggering the difference computation.
-After the computation using the Library 2 is finished, a new screen is shown in which the user can evaluate the differences.
+1. **Initialization:**
+   - Create an instance of the `DifferenceGenerator` class, specifying paths to the videos, the output file, and an optional mask.
+   - Optionally provide an alignment algorithm for comparing video frames.
+2. **Validation:**
+   - The `DifferenceGenerator` automatically validates video codecs and ensures equal dimensions.
+3. **Generating the Difference Video:**
+   - The generator automatically computes the difference video, applying an optional mask.
+   - Output highlights differences between the input videos.
 
-In this screen the two original videos are depicted side-by-side with the differences video shown in between them.
-The user can step through the videos frame by frame to review the differences.
-There is also the possibility to play the videos side-by-side and pause them again.
+## Using the Graphical User Interface (GUI)
 
-# Legal Information
-The entire project is under MIT license and therefore open to and free of use.
+The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation.
+
+1. **Application Screens:**
+   - The first screen facilitates video selection and computation triggering.
+   - After computation, a screen displays original videos side-by-side with differences highlighted.
+2. **Interactive Evaluation:**
+   - Users can step through videos frame by frame, play videos side-by-side, and pause them for evaluation.
+
+## Legal Information
+
+The entire project operates under the MIT license, making it open and free for use.
+
+For detailed instructions and additional information, refer to the respective sections in this documentation.
