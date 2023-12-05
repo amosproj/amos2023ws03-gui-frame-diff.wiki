@@ -17,30 +17,30 @@ A mask is an image that is applied to a frame to mask out parts of it that are d
 
 #### Alignment
 
-There are mutliple assumptions about the input videos:
-- Images occur without immediate repitition
+There are multiple assumptions about the input videos:
+- Images can occur multiple times in a video
 - Images stay in the same order if they are included in both videos
 - The similarity of two images can be computed by looking at the amount of differing pixels
 - An Image can be added/deleted from a video
 - Many frames will be exactly the same in both videos
 
-These assumptions made us choose to work with sequence alignment algorithms, which are dynamic programming approaches using similarity metrics to calculate an optimal path through both sequences including matches, insertions and deletions.
+These assumptions made us choose to work with sequence alignment algorithms. The algorithms use a dynamic programming approach with a similarity metric to calculate an optimal path through both sequences including matches, insertions, and deletions.
 
-For these algorithms, there is an interface `AlignmentAlgorithm` which is at the time by two different approaches.
+These algorithms extend the `AlignmentAlgorithm` interface.  There are currently two approaches.
 
 ##### `Gotoh` algorithm
 
-An algorithm used for global (whole sequences) alignments, which reduces penalty for longer insertions and deletions depending on the used hyperparameters.
+An algorithm used for global (whole sequences) alignments, which penalizes longer insertions and deletions less than creating new ones. The penalties are dependent on hyperparameters.
 
 ##### Divide and Conquer approach
 
-The `DivideAndConquerAligner` takes a `VideoFrameHasher` and an `AlignmentAlgorithm` instance. Due to the 5th assumption about the videos (above), there are a lot of expected exact matches between the two image sequences. These matching pairs can be used to generate anchor points in the alignment, effectively reducing the running time of usually *quadratic* nature to optimally *linear*. For that the hashes of all images in the sequences are compared to find all exact pairs. If a mask is given, it is applied during the hashing (using the `MaskedImageGrabber`).
+The `DivideAndConquerAligner` takes a `VideoFrameHasher` and an `AlignmentAlgorithm` instance. Based on the 5th assumption (above), there are a lot of expected exact matches between the two image sequences. Since single exact matches are assumed to occur at the same time in both videos, we can use them as anchors. This effectively reduces the running time of the usually *quadratic* nature to an optimally *linear* one. To achieve this, hashed frames are compared to find all exact pairs. If a mask is given, it is applied during hashing (using the `MaskedImageGrabber`).
 
-The `AlignmentAlgorithm` (e.g. `Gotoh`) passed as argument to the D&C class is used to compute alignments between matches.
+The `AlignmentAlgorithm` (e.g. `Gotoh`) is passed as an argument to the `D&C` class and further used to compute alignments in-between matches.
 
 #### Output
 
-After computing the alignment sequence, an output video can be generated which contains an image for every alignment element with the following color coding:
+After computing the alignment sequence, an output video is generated. It contains an image for every alignment element with the following color coding:
 - Match: *Black* pixels for matching pixels, *red* for differing pixels
 - Insertion: All pixels of the image are *green*
 - Deletion: All pixels of the image are *blue*
