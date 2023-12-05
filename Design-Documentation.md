@@ -21,7 +21,7 @@ There are mutliple assumptions about the input videos:
 - Images occur without immediate repitition
 - Images stay in the same order if they are included in both videos
 - The similarity of two images can be computed by looking at the amount of differing pixels
-- It is expected that images are added and removed between two videos
+- An Image can be added/deleted from a video
 - Many frames will be exactly the same in both videos
 
 These assumptions made us choose to work with sequence alignment algorithms, which are dynamic programming approaches using similarity metrics to calculate an optimal path through both sequences including matches, insertions and deletions.
