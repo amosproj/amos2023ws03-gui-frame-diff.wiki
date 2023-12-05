@@ -21,8 +21,16 @@ For completing the work on the video and therefore saving the file to disk, the 
 # Using Library 2 (Difference Generator)
 Library 2 is also a standalone kotlin library which can be imported into and then used in other projects.
 
-The most prominent class is the _DifferenceGenerator_. On construction the paths for the two to be compared videos have to be provided as well as a path to the (not yet existing) output file and an optional path to a mask. tbd
+The most prominent class is the _DifferenceGenerator_. On construction the paths for the two to be compared videos have to be provided as well as a path to the (not yet existing) output file and an optional path to a mask.
+The mask is a transparent optional image which can be partially colored to exclude areas from the difference computation.
+The workflow of this class is the following:
 
+1. Initialization: Create an instance of the DifferenceGenerator class, passing the paths to the two videos you want to compare, as well as the path where the difference video should be output. You also need to provide an alignment algorithm to be used in comparing the frames of the two videos. Optionally, you can also pass a path to a mask file.
+2. Validation: Upon initialization, the DifferenceGenerator will automatically validate the codec of your video files. If either video does not use a lossless codec, an exception will be thrown. It also ensures that the videos have the same dimensions.
+3. Generating the Difference Video: Once the DifferenceGenerator instance has been created, it will automatically generate the difference video. If you had initialized the class with a mask, it will be applied to all frames. The output, a video highlighting the differences between the two input videos, is saved to the outputPath. The frames in the difference video will be one of these types:
+- Only blue pixels: a frame was deleted (only in first video)
+- Only green pixels: a frame was inserted (only in second video)
+- Red and black pixels: a frame was modified (both videos contain the frame
 
 
 # Using the Graphical User Interface (GUI)
