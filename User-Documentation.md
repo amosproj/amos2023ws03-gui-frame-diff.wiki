@@ -14,8 +14,8 @@ As stated on the home page, the software consists of three modules, which each a
 # Using Library 1 (Video Generator)
 Library 1 is a standalone kotlin library which can be imported into and then used in other projects. It is implemented in a way to be compatible for use inside an android application but can be optimized to be available for different operating systems as well.
 The main functionality of the library is to bundle various images into a video file. Therefore the VideoGenerator class has to be invoked with a user specified output path.
-Afterwards the user can invoke the generators function _loadFrame _with the image as a ByteArray and the dimension of the image as _width _and _height_. This way any number of images can be added to the video.
-For completing the work on the video and therefore saving the file to disk, the function _save _has to be called to stop the generator.
+Afterwards the user can invoke the generators function _loadFrame_ with the image as a ByteArray and the dimension of the image as _width_ and _height_. This way any number of images can be added to the video.
+For completing the work on the video and therefore saving the file to disk, the function _save_ has to be called to stop the generator.
 
 # Using Library 2 (Difference Generator)
 Library 2 is also a standalone kotlin library which can be imported into and then used in other projects.
