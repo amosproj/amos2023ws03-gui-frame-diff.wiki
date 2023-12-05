@@ -1,6 +1,4 @@
-[# Software Design Documentation
-
-## Runtime Components
+# Runtime Components
 
 The software is comprised of three main components:
 
@@ -21,15 +19,15 @@ The software is comprised of three main components:
 
 For interoperability, all subprojects are written in `Kotlin` and built with `Gradle`.
 
-### DifferenceGenerator Library
+## DifferenceGenerator Library
 
 The DifferenceGenerator library exposes the `DifferenceGenerator` class, taking an `AlignmentAlgorithm` object, two input video file paths, an output file path, and an optional mask file path.
 
-#### Masking
+### Masking
 
 A mask is an image applied to a frame to mask out parts deemed irrelevant for generating differences.
 
-#### Alignment
+### Alignment
 
 Assumptions about input videos:
 - Images can occur multiple times.
@@ -42,7 +40,7 @@ Sequence alignment algorithms, extending the `AlignmentAlgorithm` interface, are
 - **Gotoh Algorithm:** Global alignments, penalizing longer insertions/deletions less.
 - **Divide and Conquer Approach:** Linear time complexity, leveraging exact matches as anchors.
 
-#### Output
+### Output
 
 After computing the alignment sequence, an output video is generated with color coding:
 - **Match:** Black pixels for matching, red for differing.
@@ -62,14 +60,14 @@ The graphical user interface (**GUI**) lets the user load two video files and le
 
 For straightforward interoperability, all of these three subprojects are written in `Kotlin` and built with `Gradle`.
 
-### **DifferenceGenerator**
+## **DifferenceGenerator**
 The **DifferenceGenerator** library exposes the `DifferenceGenerator` class, which takes an `AlignmentAlgorithm` object, two input video file paths, an output file path and an optional mask file path.
 
-#### Masking
+### Masking
 
 A mask is an image that is applied to a frame to mask out parts of it that are deemed irrelevant for generating differences between two images. Currently, the only way of applying a mask is by supplying the `DifferenceGenerator` a file path to a mask image file. This file contains solid pixels where content should be masked and transparent pixels where content should be differentiated.
 
-#### Alignment
+### Alignment
 
 There are multiple assumptions about the input videos:
 - Images can occur multiple times in a video
@@ -82,17 +80,17 @@ These assumptions made us choose to work with sequence alignment algorithms. The
 
 These algorithms extend the `AlignmentAlgorithm` interface.  There are currently two approaches.
 
-##### `Gotoh` algorithm
+#### `Gotoh` algorithm
 
 An algorithm used for global (whole sequences) alignments, which penalizes longer insertions and deletions less than creating new ones. The penalties are dependent on hyperparameters.
 
-##### Divide and Conquer approach
+#### Divide and Conquer approach
 
 The `DivideAndConquerAligner` takes a `VideoFrameHasher` and an `AlignmentAlgorithm` instance. Based on the 5th assumption (above), there are a lot of expected exact matches between the two image sequences. Since single exact matches are assumed to occur at the same time in both videos, we can use them as anchors. This effectively reduces the running time of the usually *quadratic* nature to an optimally *linear* one. To achieve this, hashed frames are compared to find all exact pairs. If a mask is given, it is applied during hashing (using the `MaskedImageGrabber`).
 
 The `AlignmentAlgorithm` (e.g. `Gotoh`) is passed as an argument to the `D&C` class and further used to compute alignments in-between matches.
 
-#### Output
+### Output
 
 After computing the alignment sequence, an output video is generated. It contains an image for every alignment element with the following color coding:
 - Match: *Black* pixels for matching pixels, *red* for differing pixels
