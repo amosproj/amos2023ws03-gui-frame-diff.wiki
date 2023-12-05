@@ -10,39 +10,39 @@ tbd
 
 ## Library 1
 
-build in VideoGenerator/example
-- `./gradlew assemble`./gradlew assemble
-download test assets
+1. build in VideoGenerator/example
+- `./gradlew assemble`
+2. download test assets
 - `./gradlew downloadAndUnzipTestAssets`
-to run unit tests
+3. to run unit tests
 - `./gradlew test`
-For the next steps we assume, that `emulator` and `adb` are installed (usually at $ANDROID_HOME/{emulator,platform-tools}) and in the PATH
+4. For the next steps we assume, that `emulator` and `adb` are installed (usually at $ANDROID_HOME/{emulator,platform-tools}) and in the PATH
 - `emulator -list-avds`
-start the emulator without loading a previous snapshot
+5. start the emulator without loading a previous snapshot
 - `emulator -avd Pixel_3a_API_34_extension_level_7_x86_64 -no-snapshot-load`
-if the emulator says that it cant connect to adb, we need to restart the adb server
+6. if the emulator says that it cant connect to adb, we need to restart the adb server
 - `adb kill-server && adb start-server`
-to run android tests
+7. to run android tests
 - `./gradlew connectedAndroidTest`
-installing the debug apk into the emulator
+8. installing the debug apk into the emulator
 - `adb install app/build/outputs/apk/debug/app-debug.apk`
-To run the app, one needs to click the appropriate icon in the emulator or by running this adb shell command
+9. To run the app, one needs to click the appropriate icon in the emulator or by running this adb shell command
 - `adb shell am start -n de.guiframediff.videogeneratorexample/de.guiframediff.videogeneratorexample.MainActivity -a android.intent.action.MAIN -c android.intent.category.LAUNCHER --splashscreen-show-icon`
 
 ## Library 2
 
-build a jar file
+1. build a jar file
 - `./gradlew assemble`
-download test assets
+2. download test assets
 - `./gradlew downloadAndUnzipTestAssets`
-to run tests
+3. to run tests
 - `./gradlew test`
 
 ## GUI
 
-build a jar file
+1. build a jar file
 - `./gradlew build`
-to run tests
+2. to run tests
 - TBD no tests yet
-to build a native application for the current OS, files at build/compose/binaries/main/app/GUI/
+3. to build a native application for the current OS, files at build/compose/binaries/main/app/GUI/
 - `./gradlew createDistributable`
