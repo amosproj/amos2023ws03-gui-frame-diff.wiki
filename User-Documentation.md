@@ -23,7 +23,15 @@ tbd
 
 # Using the Graphical User Interface (GUI)
 The Graphical User Interface which is part of this project is written in compose multiplatform.
-tbd
+It is meant to utilize Library 2 and therefore compute the differences between two videos and display them for interactive evaluation.
+
+The application consists out of several screens:
+The first screen provides the possibility to select and load two videos and trigger the process for computing the differences.
+After the computation is finished a new screen is shown in which the user can evaluate the differences.
+
+In this screen the two original videos are depicted side-by-side with the differences in a seperated video in between.
+The user can step through the videos frame by frame to review the differences between the videos with the help of the difference video.
+There is also the possibility to play the videos side-by-side and pause them again.
 
 # Legal Information
 The entire project is under MIT license and therefore open to and free of use.
