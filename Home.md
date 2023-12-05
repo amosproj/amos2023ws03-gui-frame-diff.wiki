@@ -14,5 +14,8 @@ Analyze two videos frame by frame, computing differences and creating a new vide
 A user-friendly interface for Library 2, allowing users to select videos, compute differences, and evaluate them side-by-side.
 For detailed instructions, please refer to the corresponding documentation.
 
+***
 
 Get started with our user documentation for an overview of how to use the modules, delve into the build documentation to understand the build process, or explore the design documentation for insights into software architecture and design.
+
+
