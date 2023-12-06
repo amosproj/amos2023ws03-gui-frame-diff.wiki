@@ -1,18 +1,16 @@
-# User Documentation for _amos2023ws03-gui-frame-diff_
-
-## Introduction
+# Introduction
 
 Welcome to the user documentation for the _amos2023ws03-gui-frame-diff_ project. This tool is designed for analyzing and presenting differences in various video files. The purpose of this documentation is to guide users through the setup and utilization of the software.
 
-## Getting Started
+# Getting Started
 
 To get started, download the latest stable [release](https://github.com/amosproj/amos2023ws03-gui-frame-diff/releases). The zipped file contains the source code. Building and running the modules individually depends on having a `gradle` installation. Refer to the [build/deploy documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/Build-Documentation) for a step-by-step guide on building the individual modules.
 
-## Overview
+# Overview
 
 The software comprises three modules, each serving a specific purpose.
 
-## Using Library 1 (Video Generator)
+# Using Library 1 (Video Generator)
 
 Library 1 is a standalone `kotlin` library designed for compatibility with Android applications and various operating systems.
 
@@ -21,7 +19,7 @@ Library 1 is a standalone `kotlin` library designed for compatibility with Andro
    - Use the `loadFrame` function to add images to the video.
    - Save the generated video using the `save` function.
 
-## Using Library 2 (Difference Generator)
+# Using Library 2 (Difference Generator)
 
 Library 2 is another standalone `kotlin` library for video difference analysis.
 
@@ -34,7 +32,7 @@ Library 2 is another standalone `kotlin` library for video difference analysis.
    - The generator automatically computes the difference video, applying an optional mask.
    - Output highlights differences between the input videos.
 
-## Using the Graphical User Interface (GUI)
+# Using the Graphical User Interface (GUI)
 
 The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation.
 
