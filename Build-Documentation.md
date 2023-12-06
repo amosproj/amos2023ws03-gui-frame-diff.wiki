@@ -2,7 +2,10 @@
 Welcome to the build documentation for the _amos2023ws03-gui-frame-diff_ project — a tool designed for analyzing and presenting differences in various video files. This documentation outlines the process of building the different modules that form part of the project.
 
 # Prerequisites
-- [List of Prerequisites, e.g., JDK, Gradle version, Android SDK, etc.]
+- Java (Working at least with JDK Coretto 17.0.9)
+- Gradle (Working at least with version 7.4.2)
+
+For detailed information please refer to the corresponding readme of the respective libraries.
 
 
 # Building and Running the modules
