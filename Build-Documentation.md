@@ -20,7 +20,7 @@ For detailed information please refer to the corresponding readme of the respect
 4. For the next steps we assume, that `emulator` and `adb` are installed (usually at $ANDROID_HOME/{emulator,platform-tools}) and in the PATH
    - `emulator -list-avds`
 5. start the emulator without loading a previous snapshot
-   - `emulator -avd Pixel_3a_API_34_extension_level_7_x86_64 -no-snapshot-load`
+   - `emulator -avd Pixel_3a_API_34_extension_level_7_x86_64 -no-snapshot-load -wipe-data`
 6. if the emulator says that it cant connect to adb, we need to restart the adb server
    - `adb kill-server && adb start-server`
 7. to run android tests
