@@ -11,6 +11,16 @@ For detailed information please refer to the corresponding readme of the respect
 # Building and Running the modules
 
 ## Library 1
+
+The VideoGenerator consists of the library and an example project.
+
+### library
+1. build in VideoGenerator/library
+   - `./gradlew assemble`
+2. Run the unit tests
+   - `./gradlew test`
+
+### example
 1. build in VideoGenerator/example
    - `./gradlew assemble`
 2. download test assets
