@@ -50,9 +50,11 @@ The VideoGenerator consists of the library and an example project.
 
 ## GUI
 1. Build a jar file:
-   - `./gradlew build`
+   - `./gradlew assemble`
 2. To run tests:
    - `./gradlew :test` 
    - The colon prevents tests from lib1 and lib2 to run as well.
 3. To build a native application for the current OS:
    - `./gradlew createDistributable`
+4. Run the app without creating an executable (call 1. before):
+   - `./gradlew :run`
