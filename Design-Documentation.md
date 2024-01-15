@@ -45,7 +45,9 @@ Assumptions about input videos:
 
 ## Alignment
 
-The result of the comparison is an alignment. This does not contain the original images but only the information about how these sequences are best aligned to each other. This alignment can be expressed as a sequence of the terms defined above (e.g., Match, Match, Deletion, Match, Edit, Match, Insertion, Match).
+The result of the comparison is an alignment. This does not contain the original images but only the information about how these sequences are best aligned to each other. 
+
+This alignment can be expressed as a sequence of the terms defined above (e.g., Match, Match, Deletion, Match, Edit, Match, Insertion, Match).
 
 The alignment can also be expressed as an image sequence of black(match), red(deletion), blue(insertion), and black/red(edit) frames (see Visual Encoding in picture above).
 
@@ -63,13 +65,13 @@ For the calculation, a `gap penalty` is set and applied when introducing a gap i
 
 In normal bioinformatic sequence alignment, two elements or characters can either be equal or not. Thus, in the vanilla NW algorithm, there is a `match score` and a `mismatch score`.
 
-For the application on images, this is different. A **Metric** is introduced that measures how similar two images are. One possible metric is the `Pixel Count Metric` (Count pixel differences between the images). In this case, the metric is used as a non-discrete function instead of the two discrete values match/mismatch. 
+For the application on images, this is different. A **Metric** is introduced that measures how similar two images are. One possible metric is the `Pixel Count Metric` (Count pixel differences between the images). In this case, the metric is used as a continuous function instead of the two discrete values match/mismatch. 
 
 Starting from the upper left cell of the matrix, for every cell, three options are considered and their maximum is taken.
  
-**Match:** take the value from the diagonal (left, upper) cell and subtract the metric
-**Deletion:** take the value from the left cell and subtract the gap penalty
-**Insertion**: take the value from above and subtract the gap penalty
+- **Match:** take the value from the diagonal (left, upper) cell and subtract the `metric`
+- **Deletion:** take the value from the left cell and subtract the `gap penalty`
+- **Insertion**: take the value from above and subtract the `gap penalty`
 
 Upon arriving in the bottom right cell, the actual alignment needs to be **traced back**.
 This is done by starting from the bottom right cell and always going in the direction of the maximum value of the three preceding cells.
@@ -78,7 +80,7 @@ This is done by starting from the bottom right cell and always going in the dire
 
 The Gotoh algorithm builds upon the NW and adds the possibility to account for the gap length. Meaning that a sequence of `n` Insertions or Deletions can be punished less (or more) than just `n * gap_score`. In our case this makes particular sense because it is likely that multiple frames are added at the same time. There are now a `gap open score` and a `gap extension score`. But for this, it needs 3 matrices instead of 1.
 
-The algorithm uses three matrices: score, gapA, and gapB. These matrices are used to keep track of the scores for matching images, opening a gap in sequence A, and opening a gap in sequence B, respectively ([More information and interactive example](https://rna.informatik.uni-freiburg.de/Teaching/index.jsp?toolName=Gotoh)).
+The algorithm uses three matrices: **score**, **gapA**, and **gapB**. These matrices are used to keep track of the scores for matching images, opening a gap in sequence A, and opening a gap in sequence B, respectively ([More information and interactive example](https://rna.informatik.uni-freiburg.de/Teaching/index.jsp?toolName=Gotoh)).
 
 ### Divide and Conquer
 
