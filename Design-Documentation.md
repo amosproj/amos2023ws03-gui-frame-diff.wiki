@@ -67,6 +67,8 @@ In normal bioinformatic sequence alignment, two elements or characters can eithe
 
 For the application on images, this is different. A **Metric** is introduced that measures how similar two images are. One possible metric is the `Pixel Count Metric` (Count pixel differences between the images). In this case, the metric is used as a continuous function instead of the two discrete values match/mismatch. 
 
+<img src="https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/59832939/946d7225-339e-42ff-a110-1bc36afeb7b7" width="400">
+
 Starting from the upper left cell of the matrix, for every cell, three options are considered and their maximum is taken.
  
 - **Match:** take the value from the diagonal (left, upper) cell and subtract the `metric`
@@ -87,6 +89,8 @@ The algorithm uses three matrices: **score**, **gapA**, and **gapB**. These matr
 ### Divide and Conquer
 
 A divide and conquer approach is added to the algorithm to speed up calculation and improve accuracy(see picture above). This involves finding perfect matching frames first and using them to exclude large fractions of the matrix from calculation. This is possible because, if there is a perfect match, the alignment has to pass this cell. Thus, everything to the upper right and lower left of the cell can be excluded.
+
+Each image is hashed to be able to find identical images fast without using a pixel-wise comparison.
 
 ## Masking
 
