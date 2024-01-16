@@ -55,7 +55,7 @@ The alignment can also be expressed as an image sequence of black(match), red(de
 
 Info: The problem faced here is similar to sequence alignment problems common in Bioinformatics. Thus, many bioinformatics algorithms are capable of solving these kinds of problems. The easiest of this is the **Needleman-Wunsch** algorithm (NW).
 
-![Image explaining Needleman-Wunsch and the Divide and Conquer approach](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/59832939/1d3d7e04-8185-48c2-b949-5a65fd5d5e8e)
+![Image explaining Needleman-Wunsch and the Divide and Conquer approach](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/59832939/e355290a-850c-4326-a18e-8389d9efa5e0)
 
 ### Needleman-Wunsch Algorithm
 
