@@ -111,4 +111,62 @@ After computing the alignment sequence, an output video is generated with color 
 The GUI can also access the alignment produced by the DifferenceGenerator directly.
 
 # GUI
+The usage is explained in [User Documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/User-Documentation#using-the-graphical-user-interface-gui)
+
+Every screen has a top menu bar with useful tools. Per default, these are the Project Manager, which loads and saves projects:
+It is only possible to save a project if the user is in the `Difference Screen`. Of note, this saves the difference video with the current state, which contains information on the alignment parameters used to generate the alignment, the alignment, video paths and other metadata.
+
+![Screenshot_276](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/81aa983f-0a7d-4487-944e-a16feebd359a)
+
+ and the help button, which redirects to the wiki or github page
+
+![Screenshot_277](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/9391d6ba-c45e-487c-ae62-77368f32bb06)
+
+Otherwise, there is a back button which returns the user to the `Video Select Screen`.
+If the changes are not saved, then the user gets prompted for confirmation, either to save the project or to save the settings.:
+
+![Screenshot_279](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/4ff28fb7-3366-4470-9da4-3d91df63845e)
+
+## Video Selection Screen
+Of note is that the generation is time intensive for large videos, hence there is a loading screen that allows for the canceling in case the user wants to change something:
+
+![Screenshot_283](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/c87e6429-14ae-44b3-b65d-b572c21dd06f)
+
+Before computation, we check the Video timestamps, preferring our metadata from `lib1` over the system creation date. If the reference Video is not older than the current video then we prompt for confirmation:
+
+![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/cbb5f145-f36a-42a4-9366-54cfcd751919)
+
+Furthermore, other data is checked like encoding format or that the resolution of the videos match.
+
+
+## Settings Screen
+
+We currently only support the Gotoh algorithm, hence the user can set the parameters for this algorithm as they wish. Each parameter has a tooltip explaining its effects e.g. gapOpenPenaly:
+
+![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/6c7dc4ed-6ab7-4051-a979-2aa270c6e0b8)
+
+We support both manual and slider inputs.
+Concerning the mask, the user can set or remove the mask.
+Changes have to be explicitly saved, as mentioned above simply returning would prompt for confirmation.
+
+## Difference Screen
+
+The user can save the analysis in multiple ways, such as just the project itself or a collage of the current matching:
+
+![test](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/d6ab394c-0a47-4970-a8fb-fa5ee0de2a77)
+
+It is also possible to save all inserted frames, which creates a .zip of the single images.
+Furthermore tthe user can save single frames by right-clicking on the image:
+
+![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/2542f6e1-18b9-4ee3-87f5-e40139f377fa)
+
+If the display is too small there is an option to create a new screen that only displays the selected video out of the three. Each video can have only one popup, in total the user can have 4 windows (3x Videos + Main Screen):
+
+![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/eecc6b5d-ef00-4a27-93fc-e789dc4bb864)
+
+Additionaly we display some basic statistical information:
+
+![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/258bad45-1842-4ccd-88a1-f4c858d5e0b5)
+
+
 
