@@ -51,11 +51,11 @@ The result of the comparison is an alignment. This does not contain the original
 
 This alignment can be expressed as a sequence of the terms defined above (e.g., Match, Match, Deletion, Match, Edit, Match, Insertion, Match).
 
-The alignment can also be expressed as an image sequence of black(match), red(deletion), blue(insertion), and black/red(edit) frames (see Visual Encoding in picture above).
+The alignment can also be expressed as an image sequence of black(match), red(deletion), green(insertion), and black/yellow(edit) frames (see Visual Encoding in picture above).
 
 ## Calculating the Alignment
 
-Info: The problem faced here is similar to sequence alignment problems common in Bioinformatics. Thus, many bioinformatics algorithms are capable of solving these kinds of problems. The easiest of this is the **Needleman-Wunsch** algorithm (NW).
+Info: The problem faced here is similar to sequence alignment problems common in Bioinformatics. Thus, many bioinformatics algorithms are capable of solving these kinds of issues. The easiest of this is the **Needleman-Wunsch** algorithm (NW).
 
 ![297108168-e355290a-850c-4326-a18e-8389d9efa5e0](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/4f3bbda8-b2f7-41a6-bd14-ebc77d8178f0)
 
@@ -94,10 +94,11 @@ The algorithm uses three matrices: **score**, **gapA**, and **gapB**. These matr
 A divide and conquer approach is added to the algorithm to speed up calculation and improve accuracy(see picture above). This involves finding perfect matching frames first and using them to exclude large fractions of the matrix from calculation. This is possible because, if there is a perfect match, the alignment has to pass this cell. Thus, everything to the upper right and lower left of the cell can be excluded.
 
 Each image is hashed to be able to find identical images fast without using a pixel-wise comparison.
+We ignore frames if they appear multiple times in a video, since then it it unknown with identical match is correct.
 
 ## Masking
 
-A mask is an image applied to a frame to mask out parts deemed irrelevant for generating differences.
+A mask is an image applied to a frame to mask out parts deemed irrelevant for generating differences. We use opaque pixels for areas that are to be ignored and clear pixels for areas that are taken into account.
 
 ## Output
 
@@ -105,5 +106,9 @@ After computing the alignment sequence, an output video is generated with color 
 - **Match:** Black pixels for matching, red for differing.
 - **Insertion:** All pixels are green.
 - **Deletion:** All pixels are blue.
+- **Perfect Match:** All pixels are black.
 
 The GUI can also access the alignment produced by the DifferenceGenerator directly.
+
+# GUI
+
