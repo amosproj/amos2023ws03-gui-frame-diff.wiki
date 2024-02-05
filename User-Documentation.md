@@ -37,7 +37,9 @@ Library 2 is another standalone `kotlin` library for video difference analysis.
 
 # Using the Graphical User Interface (GUI)
 
-The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation. There are three main Screen in the UI.
+The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation. 
+There are three main Screen in the UI. All screens except the landing screen allow the user to return to the landing screen.
+
 
 1. **Select Video Screen**
 ![Screenshot_282](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/1069a42c-b093-4dca-bff6-dd73ba41d142)
