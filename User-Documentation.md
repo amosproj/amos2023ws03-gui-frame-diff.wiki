@@ -24,23 +24,28 @@ Library 1 is a standalone `kotlin` library designed for compatibility with Andro
 Library 2 is another standalone `kotlin` library for video difference analysis.
 
 1. **Initialization:**
-   - Create an instance of the `DifferenceGenerator` class, specifying paths to the videos, the output file, and an optional mask.
-   - Optionally provide an alignment algorithm for comparing video frames.
+   - Create an `AlignmentAlgorithm` or use an instance of the `Gotoh` Algorithm.
+        - `Gotoh` requires a metric (e.g `PixelCountMetric`), gapOpenPenalty and gapExtensionPenalty. 
+   - Create an instance of the `DifferenceGenerator` class, specifying paths to the videos, the output file path, the Alignment Algorithm and an optional mask.
 2. **Validation:**
    - The `DifferenceGenerator` automatically validates video codecs and ensures equal dimensions.
+   - A warning is thrown if the reference video is newer than the current video.
 3. **Generating the Difference Video:**
-   - The generator automatically computes the difference video, applying an optional mask.
    - Output highlights differences between the input videos.
+   - The generator automatically computes the difference video, applying an optional mask.
+   - A mask is an image with clear pixel for non-masked areas and opaque pixels for areas which should be ignored in the comparison.
 
 # Using the Graphical User Interface (GUI)
 
 The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation.
 
 1. **Application Screens:**
-   - The first screen facilitates video selection and computation triggering.
+   - The first screen facilitates video selection, computation triggering and settings selection.
+   - Settings screen allow for algorithm adjustments and mask selection.
    - After computation, a screen displays original videos side-by-side with differences highlighted.
 2. **Interactive Evaluation:**
-   - Users can step through videos frame by frame, play videos side-by-side, and pause them for evaluation.
+   - Users can step through videos using buttons to go frame by frame, or difference by difference.
+
 
 ***
 
