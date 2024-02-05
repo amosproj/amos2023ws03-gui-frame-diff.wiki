@@ -37,16 +37,35 @@ Library 2 is another standalone `kotlin` library for video difference analysis.
 
 # Using the Graphical User Interface (GUI)
 
-The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation.
+The GUI, built with Compose multiplatform, utilizes Library 2 for interactive video difference evaluation. There are three main Screen in the UI.
 
-1. **Application Screens:**
-   - The first screen facilitates video selection, computation triggering and settings selection.
-   - Settings screen allow for algorithm adjustments and mask selection.
-   - After computation, a screen displays original videos side-by-side with differences highlighted.
-2. **Interactive Evaluation:**
-   - Users can step through videos using buttons to go frame by frame, or difference by difference.
+1. **Select Video Screen**
+![Screenshot_282](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/1069a42c-b093-4dca-bff6-dd73ba41d142)
 
+   - The landing screen
+   - Allows the user to select the comparison Videos. Switch to the settings screen or start the difference calculation.
+   - In case the `Reference Video` is newer than the `Current Video` a confirmation is required to proceed with calculation.
 
+2. **Settings Screen**
+![Screenshot_281](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/c4ea7976-74d9-4d37-ac67-4f57cfbfbb56)
+
+   - Allows for the adjustment of the (Gotoh) algorithm.
+   - Supports Mask upload and removal.
+   - Changes can be saved or reverted, both transfer to the `Select Video Screen`
+
+3. **Difference Screen**
+![Screenshot_272](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/e5195ede-44df-4de5-83c2-e616cf0823c4)
+
+   - Displays the frames of each video side-by-side. (Reference, Difference, Current)
+   - Allows for navigation using 4 Methods:
+         - Buttons: skip to the next/previous frame/detected difference
+         - Global Timeline: Displays the complete Difference Video with a color-coding for inserted, deleted and different frames
+         - Local Timeline: Displays the Reference and Current Videos on top of each other with insertions and deletions (closer view with thumbnails)
+         - Key presses: simulate buttons, arrow keys navigate frames, holding `Ctrl` navigates differences
+   - provides the ability to create a new window for each Video that only displays the single video
+   - allows the user to save a single frame by right-clicking on a video
+   - allows the user to save all three frames as a `collage`
+   - allows to export all inserted frames with a button
 ***
 
 For detailed instructions and additional information, refer to the respective sections in this documentation.
