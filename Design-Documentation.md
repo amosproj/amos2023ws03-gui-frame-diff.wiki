@@ -168,3 +168,7 @@ Additionaly we display some basic statistical information:
 
 ![image](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/258bad45-1842-4ccd-88a1-f4c858d5e0b5)
 
+Concerning Implementation the aspects worth mentioning are:
+- the navigator object is responsible for managing video positions and synchronizing these across multiple windows. 
+- the timeline thumbnails are cached and load asynchronosly
+- the large comparison images are also asynchronus
