@@ -25,7 +25,8 @@ This library focuses on comparing two sequences of images to identify inserted, 
 
 The DifferenceGenerator library exposes the `DifferenceGenerator` class, taking an `AlignmentAlgorithm` object, two input video file paths, an output file path, and an optional mask file path.
 
-![296846385-948f60d5-4ed1-4d86-a366-e3307b02afb3](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/30fdeb36-bc19-4bb2-9f6c-7010834df665)
+![296846385-948f60d5-4ed1-4d86-a366-e3307b02afb3](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/62847773-71bd-4124-af65-5e4dc4576877)
+
 
 
 ## Assumptions
