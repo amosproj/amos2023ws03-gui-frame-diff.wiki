@@ -25,7 +25,8 @@ This library focuses on comparing two sequences of images to identify inserted, 
 
 The DifferenceGenerator library exposes the `DifferenceGenerator` class, taking an `AlignmentAlgorithm` object, two input video file paths, an output file path, and an optional mask file path.
 
-![Example of image sequence alignment problem](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/59832939/948f60d5-4ed1-4d86-a366-e3307b02afb3)
+![296846385-948f60d5-4ed1-4d86-a366-e3307b02afb3](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/30fdeb36-bc19-4bb2-9f6c-7010834df665)
+
 
 ## Assumptions
 
@@ -55,7 +56,8 @@ The alignment can also be expressed as an image sequence of black(match), red(de
 
 Info: The problem faced here is similar to sequence alignment problems common in Bioinformatics. Thus, many bioinformatics algorithms are capable of solving these kinds of problems. The easiest of this is the **Needleman-Wunsch** algorithm (NW).
 
-![Image explaining Needleman-Wunsch and the Divide and Conquer approach](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/59832939/e355290a-850c-4326-a18e-8389d9efa5e0)
+![297108168-e355290a-850c-4326-a18e-8389d9efa5e0](https://github.com/amosproj/amos2023ws03-gui-frame-diff/assets/96189996/4f3bbda8-b2f7-41a6-bd14-ebc77d8178f0)
+
 
 ### Needleman-Wunsch Algorithm
 
