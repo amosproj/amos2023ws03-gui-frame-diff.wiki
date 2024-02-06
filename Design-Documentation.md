@@ -112,7 +112,7 @@ The GUI can also access the alignment produced by the DifferenceGenerator direct
 
 # GUI
 The usage is explained in [User Documentation](https://github.com/amosproj/amos2023ws03-gui-frame-diff/wiki/User-Documentation#using-the-graphical-user-interface-gui)
-
+<!---
 Every screen has a top menu bar with useful tools. Per default, these are the Project Manager, which loads and saves projects:
 It is only possible to save a project if the user is in the `Difference Screen`. Of note, this saves the difference video with the current state, which contains information on the alignment parameters used to generate the alignment, the alignment, video paths and other metadata.
 
@@ -172,3 +172,29 @@ Concerning Implementation the aspects worth mentioning are:
 - the navigator object is responsible for managing video positions and synchronizing these across multiple windows. 
 - the timeline thumbnails are cached and load asynchronosly
 - the large comparison images are also asynchronus
+
+-->
+
+Compose works on components, these are rerendered depending on listeners.
+Our main Application is a listener that is responsible for changing screens. It listens on the global state for a change of the active screen.
+
+### Video Select Screen
+
+All file interaction uses either an open or save dialog depending on the use case. These Dialogs remember where they were last opened using the state.
+Before the difference calculation is started we check for compatibility (creation date, frame size, mask compatibility ect.)
+If we find a discreptancy then a warning or confirmation is thrown, depending on the severity. If an error occurs then we show the user an error and prevent the program from crashing.
+
+### Settings Screen
+
+The settings screen saves a copy of the current state and then either keeps these changes or discards them, depending on the users decision.
+
+### Differences Screen
+
+-  On creation a `navigator` object is created, this keeps track of which frame is currently active and updates images. The displayed images have a listener that rerenders the component once the image is changed. 
+-  Since Windows are also components these can be actively rerendered (window position and size must be saved) and they can interact with the navigator.
+- Keyboard listeners only propagate from parents to children, hence the screen has to be focused to intercept keypresses and interact with the navigator.
+- If the screen is rerendered we have to explicitly dispose of the navigator object, to free the video files
+- the timeline renders grey frames as a placeholder while the thumbnails load.
+
+
+
